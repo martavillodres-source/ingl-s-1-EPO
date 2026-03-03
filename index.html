@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Looking After Your Body</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 400px;
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .correct {
+            color: green;
+            font-weight: bold;
+        }
+        .incorrect {
+            color: red;
+            font-weight: bold;
+        }
+        .score {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Looking After Your Body</h2>
+    <p>Escribe la traducción en español:</p>
+    <h3 id="word"></h3>
+
+    <input type="text" id="answer" placeholder="Escribe aquí...">
+    <div id="result"></div>
+
+    <button onclick="checkAnswer()">Comprobar</button>
+    <button onclick="nextWord()">Siguiente</button>
+
+    <div class="score" id="score"></div>
+</div>
+
+<script>
+const vocabulary = [
+  { english: "bedtime routine", spanish: "rutina para acostarse" },
+  { english: "calm", spanish: "calmar, tranquilizar" },
+  { english: "go to bed", spanish: "acostarse, ir a la cama" },
+  { english: "read", spanish: "leer" },
+  { english: "rest", spanish: "descansar" },
+  { english: "sleep", spanish: "dormir" },
+  { english: "body", spanish: "cuerpo" },
+  { english: "breakfast", spanish: "desayuno" },
+  { english: "dinner", spanish: "cena" },
+  { english: "eat", spanish: "comer" },
+  { english: "food", spanish: "comida" },
+  { english: "grow strong", spanish: "crecer fuerte" },
+  { english: "lunch", spanish: "almuerzo" },
+  { english: "snack", spanish: "tentempié" },
+  { english: "unhealthy", spanish: "poco saludable" },
+  { english: "move", spanish: "moverse" },
+  { english: "do yoga", spanish: "hacer yoga" },
+  { english: "exercise", spanish: "hacer ejercicio" },
+  { english: "play", spanish: "jugar" },
+  { english: "run", spanish: "correr" },
+  { english: "skate", spanish: "patinar" },
+  { english: "walk", spanish: "caminar" },
+  { english: "brush your teeth", spanish: "lavarse los dientes" },
+  { english: "drink water", spanish: "beber agua" },
+  { english: "wash your hands", spanish: "lavarse las manos" }
+];
+
+let index = 0;
+let score = 0;
+
+function loadWord() {
+    document.getElementById("word").textContent = vocabulary[index].english;
+    document.getElementById("answer").value = "";
+    document.getElementById("result").textContent = "";
+}
+
+function checkAnswer() {
+    const userAnswer = document.getElementById("answer").value.trim().toLowerCase();
+    const correctAnswer = vocabulary[index].spanish.toLowerCase();
+    const resultDiv = document.getElementById("result");
+
+    if (userAnswer === correctAnswer) {
+        score++;
+        resultDiv.textContent = "Correcto";
+        resultDiv.className = "correct";
+    } else {
+        resultDiv.textContent = "Incorrecto. Respuesta correcta: " + vocabulary[index].spanish;
+        resultDiv.className = "incorrect";
+    }
+
+    document.getElementById("score").textContent = "Puntuación: " + score;
+}
+
+function nextWord() {
+    index++;
+    if (index >= vocabulary.length) {
+        alert("Juego terminado. Puntuación: " + score + "/" + vocabulary.length);
+        index = 0;
+        score = 0;
+        document.getElementById("score").textContent = "Puntuación: 0";
+    }
+    loadWord();
+}
+
+loadWord();
+</script>
+
+</body>
+</html>
